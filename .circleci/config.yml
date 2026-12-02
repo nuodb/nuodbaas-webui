@@ -21,7 +21,7 @@ executors:
     description: |
       Docker based Terraform and Terragrunt executor.
     docker:
-      - image: alpine/terragrunt:<< parameters.tag >>
+      image: alpine/terragrunt:<< parameters.tag >>
     parameters:
       tag:
         default: 1.5.7
