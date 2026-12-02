@@ -31,14 +31,14 @@ executors:
 
   ubuntu_vm:
     docker:
-      - image: ubuntu-2404:2025.09.1
+      - image: cimg/base:current-24.04
     resource_class: nuodb/orca-internal
 
 jobs:
   unit_tests:
     executor: ubuntu_vm
     docker:
-      - image: ubuntu-2404:2025.09.1
+      - image: cimg/base:current-24.04
     resource_class: nuodb/orca-internal
     steps:
       - checkout
@@ -67,7 +67,7 @@ jobs:
   integration_tests_cp_master:
     executor: ubuntu_vm
     docker:
-      - image: ubuntu-2404:2025.09.1
+      - image: cimg/base:current-24.04
     resource_class: nuodb/orca-internal
     steps:
       - checkout
@@ -110,7 +110,7 @@ jobs:
   deploy_image:
     executor: ubuntu_vm
     docker:
-      - image: ubuntu-2404:2025.09.1
+      - image: cimg/base:current-24.04
     resource_class: nuodb/orca-internal
     steps:
       - checkout
@@ -206,7 +206,7 @@ jobs:
 
   create_release:
     docker:
-      - image: ubuntu-2404:2025.09.1
+      - image: cimg/base:current-24.04
     resource_class: nuodb/orca-internal
     environment:
       CREATE_RELEASE: << pipeline.parameters.create_release >>
