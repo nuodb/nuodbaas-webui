@@ -27,19 +27,19 @@ executors:
         default: 1.5.7
         description: Specify the Terragrunt Docker image tag for the executor
         type: string
-    resource_class: small
+    resource_class: nuodb/orca-internal
 
   ubuntu_vm:
     machine:
       image: ubuntu-2404:2025.09.1
-    resource_class: medium
+    resource_class: nuodb/orca-internal
 
 jobs:
   unit_tests:
     executor: ubuntu_vm
     machine:
       image: ubuntu-2404:2025.09.1
-    resource_class: medium
+    resource_class: nuodb/orca-internal
     steps:
       - checkout
       - node/install:
@@ -68,7 +68,7 @@ jobs:
     executor: ubuntu_vm
     machine:
       image: ubuntu-2404:2025.09.1
-    resource_class: large
+    resource_class: nuodb/orca-internal
     steps:
       - checkout
       - add_ssh_keys:
@@ -111,7 +111,7 @@ jobs:
     executor: ubuntu_vm
     machine:
       image: ubuntu-2404:2025.09.1
-    resource_class: large
+    resource_class: nuodb/orca-internal
     steps:
       - checkout
       - aws-cli/setup
@@ -207,7 +207,7 @@ jobs:
   create_release:
     machine:
       image: ubuntu-2404:2025.09.1
-    resource_class: medium
+    resource_class: nuodb/orca-internal
     environment:
       CREATE_RELEASE: << pipeline.parameters.create_release >>
     steps:
